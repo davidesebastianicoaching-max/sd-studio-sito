@@ -21,12 +21,22 @@ $$(".reveal").forEach(el=>io.observe(el));
 /* filtri galleria */
 $$(".filters button").forEach(b=>b.onclick=()=>{$$(".filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
 $$(".grid .item").forEach(i=>i.style.display=(b.dataset.f=="all"||i.dataset.cat==b.dataset.f)?"":"none")});
-/* lightbox: foto e video */
-const lb=$("#lb"),lc=$(".lb-c",lb),close=()=>{lb.classList.remove("on");lc.innerHTML=""};
-$$(".item[data-full],.item[data-yt]").forEach(i=>i.addEventListener("click",e=>{e.preventDefault();const y=i.dataset.yt;lc.className="lb-c"+(i.dataset.v?" v":"");
-if(y){lc.innerHTML=y=="YOUTUBE_ID"?`<p style="padding:2rem">Sostituisci YOUTUBE_ID con l'ID del tuo video YouTube.</p>`:`<iframe src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`}
-else if(i.dataset.full)lc.innerHTML=`<img src="${i.dataset.full}" alt="">`;lb.classList.add("on")}));
-lb.onclick=e=>{if(e.target==lb||e.target.classList.contains("lb-x"))close()};addEventListener("keydown",e=>e.key=="Escape"&&close());
+/* lightbox: foto e video, con frecce tra le foto dello stesso album */
+const lb=$("#lb"),lc=$(".lb-c",lb);let cur=[],ix=0;
+lb.insertAdjacentHTML("beforeend",'<button class="lb-p" aria-label="Precedente">&#8249;</button><button class="lb-n" aria-label="Successivo">&#8250;</button>');
+const show=n=>{ix=(n+cur.length)%cur.length;const i=cur[ix],y=i.dataset.yt;lc.className="lb-c"+(i.dataset.v?" v":"");
+lc.innerHTML=y?(y=="YOUTUBE_ID"?`<p style="padding:2rem">Sostituisci YOUTUBE_ID con l'ID del tuo video YouTube.</p>`:`<iframe src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`):`<img src="${i.dataset.full}" alt="${i.querySelector("img")?.alt||""}">`;
+lb.classList.add("on");lb.classList.toggle("single",cur.length<2)};
+const close=()=>{lb.classList.remove("on");lc.innerHTML=""};
+$$(".item[data-full],.item[data-yt]").forEach(i=>i.addEventListener("click",e=>{e.preventDefault();cur=$$(".item[data-full],.item[data-yt]",i.closest(".album,.grid")||document);show(cur.indexOf(i))}));
+$(".lb-p").onclick=()=>show(ix-1);$(".lb-n").onclick=()=>show(ix+1);
+lb.onclick=e=>{if(e.target==lb||e.target.classList.contains("lb-x"))close()};
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key=="Escape")close();if(e.key=="ArrowLeft")show(ix-1);if(e.key=="ArrowRight")show(ix+1)});
+let sx=0;lb.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50&&cur.length>1)show(ix+(d<0?1:-1))});
+/* caroselli degli album */
+$$(".rail").forEach(r=>{const w=r.parentElement;w.insertAdjacentHTML("beforeend",'<button class="rb p" aria-label="Indietro">&#8249;</button><button class="rb n" aria-label="Avanti">&#8250;</button>');
+$(".rb.p",w).onclick=()=>r.scrollBy({left:-r.clientWidth*.8,behavior:"smooth"});$(".rb.n",w).onclick=()=>r.scrollBy({left:r.clientWidth*.8,behavior:"smooth"})});
 /* modulo contatti */
 const f=$("#cf");if(f)f.onsubmit=async e=>{e.preventDefault();const st=$("#st");let ok=true;
 $$("[required]",f).forEach(x=>{const bad=!x.value.trim()||(x.type=="email"&&!/^\S+@\S+\.\S+$/.test(x.value));x.classList.toggle("err",bad);if(bad)ok=false});
