@@ -3,7 +3,7 @@
 const CFG={brand:"SD STUDIO",email:"davidesebastiani.coaching@gmail.com",phone:"3922889106",
 ig:"https://www.instagram.com/davidesebastiani_/",yt:"",tiktok:"",linkedin:"",
 web3key:"INSERISCI_CHIAVE_WEB3FORMS"}; // chiave gratuita su web3forms.com
-const NAV=[["Fotografia","fotografia.html"],["Video","video.html"],["Eventi","eventi.html"],["Content Creator","content-creator.html"]]; // aggiungi qui nuovi servizi
+const NAV=[["Fotografia","fotografia.html"],["Video","video.html"],["Eventi","eventi.html"],["Social Content","content-creator.html"]]; // aggiungi qui nuovi servizi
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const here=location.pathname.split("/").pop()||"index.html";
 $("#site-header").innerHTML=`<header class="nav"><a class="logo" href="index.html">${CFG.brand}</a><nav><div class="dd"><button class="dd-b" aria-haspopup="true">Servizi &#9662;</button><div class="dd-m">${NAV.map(([n,u])=>`<a href="${u}">${n}</a>`).join("")}</div></div><a href="contatti.html" class="${here=="contatti.html"?"on":""}">Info &amp; Contatti</a></nav><button class="burger" aria-label="Menu"><span></span><span></span></button></header>`;
