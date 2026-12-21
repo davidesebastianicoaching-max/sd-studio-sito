@@ -65,3 +65,10 @@ body.open .nav nav{opacity:1;visibility:visible}body.open .burger span:first-chi
 .dd-b{display:none}.dd-m{position:static;opacity:1;visibility:visible;transform:none;background:none;border:0;text-align:center}
 .two,.row{grid-template-columns:1fr}.wrap{padding:4rem 1.25rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* CHI SONO (home): foto + testo */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4rem;align-items:center}
+.about-photo{margin:0;aspect-ratio:4/5;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 45%,#000 55%,transparent 100%)}
+.about-photo img{object-position:50% 38%}
+.about-text p{color:var(--tx2);max-width:52ch}.about-text p+p{margin-top:1rem;color:var(--tx)}
+.more{display:inline-block;margin-top:1.6rem;border-bottom:1px solid var(--ac);transition:color .3s}.more:hover{color:var(--ac)}
+@media(max-width:800px){.about{grid-template-columns:1fr;gap:1.5rem}.about-photo{aspect-ratio:1/1;max-width:420px;margin:0 auto;width:100%}}
