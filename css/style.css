@@ -83,3 +83,15 @@ body.open .nav nav{opacity:1;visibility:visible}body.open .burger span:first-chi
 .setup figure{margin:0;aspect-ratio:3/4;border:1px solid #1f1f1f}
 .gear h3{font-size:1rem;color:var(--ac);margin:1.4rem 0 .4rem}.gear h3:first-child{margin-top:0}.gear ul{list-style:none;color:var(--tx2)}.gear li{padding:.4rem 0;border-bottom:1px solid #1a1a1a}
 @media(max-width:800px){.setup{grid-template-columns:1fr;gap:1.5rem}}
+
+/* PAGINA FOTOGRAFIA: album e caroselli */
+.albums-nav{display:flex;gap:.8rem;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:0 1.5rem 1rem}
+.albums-nav a{border:1px solid #333;padding:.6rem 1.3rem;color:var(--tx2);transition:.3s}.albums-nav a:hover{border-color:var(--ac);color:#fff;background:rgba(139,92,246,.15)}
+.album{padding-top:3rem;padding-bottom:1rem;scroll-margin-top:90px}
+.album-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.5rem}.album-h h2{margin-bottom:.3rem}.album-h p,.count{color:var(--tx2)}
+.rail-w{position:relative}
+.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:.5rem}.rail::-webkit-scrollbar{display:none}
+.rail .item{flex:0 0 auto;height:clamp(340px,64vh,580px);scroll-snap-align:start}
+.rb{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--ac);background:rgba(0,0,0,.7);color:#fff;font-size:1.6rem;cursor:pointer;transition:.3s}.rb:hover{background:var(--ac2)}.rb.p{left:-1rem}.rb.n{right:-1rem}
+.lb-p,.lb-n{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:3.2rem;cursor:pointer;padding:1rem}.lb-p{left:.5rem}.lb-n{right:.5rem}.lightbox.single .lb-p,.lightbox.single .lb-n{display:none}
+@media(max-width:800px){.rb{display:none}.rail .item{height:min(62vh,440px)}}
