@@ -13,7 +13,7 @@ const nav=$(".nav"),sc=()=>nav.classList.toggle("sc",scrollY>40);sc();addEventLi
 $(".burger").onclick=()=>document.body.classList.toggle("open");
 $$(".nav nav a").forEach(a=>a.addEventListener("click",()=>document.body.classList.remove("open")));
 /* transizione tra pagine */
-document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||a.target||a.classList.contains("item")||/^(#|mailto|tel|http)/.test(a.getAttribute("href")))return;e.preventDefault();document.body.classList.add("out");setTimeout(()=>location.href=a.href,250)});
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||a.target||/^(#|mailto|tel|http)/.test(a.getAttribute("href")))return;e.preventDefault();document.body.classList.add("out");setTimeout(()=>location.href=a.href,250)});
 addEventListener("pageshow",()=>document.body.classList.remove("out"));
 /* comparsa allo scroll */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("show");io.unobserve(x.target)}}),{threshold:.1});
@@ -23,7 +23,7 @@ $$(".filters button").forEach(b=>b.onclick=()=>{$$(".filters button").forEach(x=
 $$(".grid .item").forEach(i=>i.style.display=(b.dataset.f=="all"||i.dataset.cat==b.dataset.f)?"":"none")});
 /* lightbox: foto e video */
 const lb=$("#lb"),lc=$(".lb-c",lb),close=()=>{lb.classList.remove("on");lc.innerHTML=""};
-$$(".item").forEach(i=>i.addEventListener("click",e=>{e.preventDefault();const y=i.dataset.yt;lc.className="lb-c"+(i.dataset.v?" v":"");
+$$(".item[data-full],.item[data-yt]").forEach(i=>i.addEventListener("click",e=>{e.preventDefault();const y=i.dataset.yt;lc.className="lb-c"+(i.dataset.v?" v":"");
 if(y){lc.innerHTML=y=="YOUTUBE_ID"?`<p style="padding:2rem">Sostituisci YOUTUBE_ID con l'ID del tuo video YouTube.</p>`:`<iframe src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`}
 else if(i.dataset.full)lc.innerHTML=`<img src="${i.dataset.full}" alt="">`;lb.classList.add("on")}));
 lb.onclick=e=>{if(e.target==lb||e.target.classList.contains("lb-x"))close()};addEventListener("keydown",e=>e.key=="Escape"&&close());
