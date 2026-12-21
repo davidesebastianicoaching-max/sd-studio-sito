@@ -72,3 +72,14 @@ body.open .nav nav{opacity:1;visibility:visible}body.open .burger span:first-chi
 .about-text p{color:var(--tx2);max-width:52ch}.about-text p+p{margin-top:1rem;color:var(--tx)}
 .more{display:inline-block;margin-top:1.6rem;border-bottom:1px solid var(--ac);transition:color .3s}.more:hover{color:var(--ac)}
 @media(max-width:800px){.about{grid-template-columns:1fr;gap:1.5rem}.about-photo{aspect-ratio:1/1;max-width:420px;margin:0 auto;width:100%}}
+
+/* PAGINA SOCIAL CONTENT */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--bg2);border:1px solid #1f1f1f;padding:1.6rem;transition:.4s}.card:hover{border-color:var(--ac);box-shadow:0 0 28px rgba(139,92,246,.25)}
+.card h3,.steps h3{font-size:1.15rem;margin-bottom:.5rem}.card p,.steps p{color:var(--tx2)}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.steps li{counter-increment:s;border-top:1px solid var(--ac);padding-top:1rem}.steps li::before{content:"0" counter(s);color:var(--ac);font-family:var(--h);font-weight:700}
+.setup{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3rem;align-items:start;margin-top:2rem}
+.setup figure{margin:0;aspect-ratio:3/4;border:1px solid #1f1f1f}
+.gear h3{font-size:1rem;color:var(--ac);margin:1.4rem 0 .4rem}.gear h3:first-child{margin-top:0}.gear ul{list-style:none;color:var(--tx2)}.gear li{padding:.4rem 0;border-bottom:1px solid #1a1a1a}
+@media(max-width:800px){.setup{grid-template-columns:1fr;gap:1.5rem}}
