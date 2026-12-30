@@ -15,6 +15,12 @@ $$(".nav nav a").forEach(a=>a.addEventListener("click",()=>document.body.classLi
 /* transizione tra pagine */
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||a.target||/^(#|mailto|tel|http)/.test(a.getAttribute("href")))return;e.preventDefault();document.body.classList.add("out");setTimeout(()=>location.href=a.href,250)});
 addEventListener("pageshow",()=>document.body.classList.remove("out"));
+/* animazioni: comparsa automatica degli elementi allo scroll */
+$$("main h2,main .lead,main .card,main .steps li,main .about-photo,main .about-text>*,main .gear,main .setup figure,main .item,main .albums-nav,main .band .btns,main .two>*,main .marq,main .more").forEach(el=>{if(!el.closest(".hero,.hero-s")&&!el.parentElement.closest(".reveal"))el.classList.add("reveal")});
+$$(".about-photo,.setup figure").forEach(e=>e.classList.add("from-l"));$$(".gear").forEach(e=>e.classList.add("from-r"));
+$$(".grid,.cards,.steps,.about-text,.albums-nav,.two").forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty("--d",Math.min(i*.09,.5)+"s")));
+const pg=document.createElement("div");pg.className="prog";document.body.appendChild(pg);const hero=$(".hero");
+addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?scrollY/h:0})`;if(hero&&scrollY<hero.offsetHeight)hero.style.setProperty("--py",Math.min(scrollY*.25,hero.offsetHeight*.14))},{passive:true});
 /* comparsa allo scroll */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("show");io.unobserve(x.target)}}),{threshold:.1});
 $$(".reveal").forEach(el=>io.observe(el));
